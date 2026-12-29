@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+build/
+install/
+log/
+*.log
+*.bak*
+*.bag
+*.db3
+*.mcap
+# Kredensial: jangan pernah di-commit
+*_auth.json
+*.pem
+*.key
+secrets.h

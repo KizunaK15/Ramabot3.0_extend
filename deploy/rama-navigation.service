@@ -1,0 +1,23 @@
+[Unit]
+Description=RAMABOT V3 Autonomous Navigation & Web Dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=jetson
+Group=jetson
+WorkingDirectory=/home/jetson/rama_nav_ws
+Environment="HOME=/home/jetson"
+Environment="ROS_DOMAIN_ID=0"
+Environment="ROS_LOCALHOST_ONLY=1"
+Environment="RMW_IMPLEMENTATION=rmw_fastrtps_cpp"
+ExecStartPre=/bin/bash -c "sudo nvpmodel -m 2 && sudo jetson_clocks && sudo chmod a+r /sys/class/hwmon/hwmon*/in*_input /sys/class/hwmon/hwmon*/curr*_input 2>/dev/null || true"
+ExecStart=/bin/bash -c "source /opt/ros/humble/setup.bash && source /home/jetson/rama_nav_ws/install/setup.bash && exec ros2 launch rama_navigation autostart_rama_launch.py"
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGINT
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

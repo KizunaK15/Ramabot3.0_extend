@@ -1,0 +1,34 @@
+# Setelan Uji 3. Saat Mulai Rekam ditekan, logger menerapkan kp_linear, kp_angular, max_linear_vel,
+# dan max_angular_vel dari preset terpilih ke safe_follower, lalu mengembalikannya ke nilai sebelum rekaman.
+# PERINGATAN: jika logger mati paksa (SIGKILL/crash), preset tetap aktif sampai Mode Vision dinyalakan ulang.
+# safe_follower belum punya batas waktu preset; JANGAN pakai aggressive saat demo.
+presets:
+  optimal:
+    source: config/vision_follow_params.yaml
+    safe_follower:
+      standoff_distance: 1.35
+      distance_deadband: 0.09
+      yaw_deadband: 0.07
+      kp_linear: 0.75
+      kp_angular: 1.45
+      max_linear_vel: 0.48
+      max_reverse_vel: 0.0
+      max_angular_vel: 1.30
+      max_linear_accel: 1.05
+      max_linear_decel: 1.95
+      max_angular_accel: 3.20
+      max_angular_decel: 4.50
+      rate: 30.0
+      target_timeout: 0.75
+  conservative:
+    safe_follower:
+      kp_linear: 0.50
+      kp_angular: 1.00
+      max_linear_vel: 0.32
+      max_angular_vel: 0.90
+  aggressive:
+    safe_follower:
+      kp_linear: 1.05
+      kp_angular: 1.95
+      max_linear_vel: 0.60
+      max_angular_vel: 1.65

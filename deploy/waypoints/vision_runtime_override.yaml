@@ -1,0 +1,10 @@
+safe_follower:
+  ros__parameters:
+    standoff_distance: 1.35
+    emergency_stop_dist: 0.95
+    obs_stop_dist: 0.78
+    obs_slow_dist: 1.4
+    max_linear_vel: 0.48
+crowd_detector:
+  ros__parameters:
+    idle_release_timeout: 30.0

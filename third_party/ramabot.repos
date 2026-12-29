@@ -1,0 +1,13 @@
+repositories:
+  third_party_src/FAST_LIO:
+    type: git
+    url: https://github.com/hku-mars/FAST_LIO.git
+    version: cc3c9e8b1469b33b8072764d6db2348ed6dc597f
+  third_party_src/unilidar_sdk:
+    type: git
+    url: https://github.com/unitreerobotics/unilidar_sdk.git
+    version: 1bd7d95d8ab7ce7a22058d2bb07e39fd62612aa6
+  third_party_src/sllidar_ros2:
+    type: git
+    url: https://github.com/Slamtec/sllidar_ros2.git
+    version: 34300099fadfc772965962dec837bf436706188f

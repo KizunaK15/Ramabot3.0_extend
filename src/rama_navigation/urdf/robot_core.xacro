@@ -1,0 +1,171 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:include filename="inertial_macros.xacro" />
+
+    <xacro:property name="chassis_length"   value="0.55" />
+    <xacro:property name="chassis_width"    value="0.50" />
+    <xacro:property name="chassis_height"   value="0.126" />
+    <xacro:property name="chassis_mass"     value="25.13" />
+    <xacro:property name="wheel_radius"     value="0.075" />
+    <xacro:property name="wheel_thickness"  value="0.047" />
+    <xacro:property name="wheel_mass"       value="0.55" />
+    <xacro:property name="wheel_offset_x"   value="0.35" />
+    <xacro:property name="wheel_offset_y"   value="0.205" />
+    <xacro:property name="wheel_offset_z"   value="-0.02" />
+
+    <xacro:property name="caster_wheel_radius"      value="0.01" />
+    <xacro:property name="caster_wheel_mass"        value="0.01" />
+    <xacro:property name="caster_wheel_offset_z"    value="${wheel_offset_z - wheel_radius + caster_wheel_radius + 0.002}" />
+
+    <material name="white"><color rgba="1 1 1 1" /></material>
+    <material name="orange"><color rgba="1 0.3 0.1 1" /></material>
+    <material name="blue"><color rgba="0.11 0.24 0.66 1" /></material>
+    <material name="black"><color rgba="0.14 0.15 0.17 1" /></material>
+    <material name="red"><color rgba="0.86 0.12 0.12 1" /></material>
+
+    <!-- BASE_FOOTPRINT LINK (Root URDF di permukaan lantai Z = 0) -->
+    <link name="base_footprint" />
+
+    <!-- BASE_LINK (Identik dengan URDF cadangan: xyz="0 0 0.075" rpy="0 0 0") -->
+    <joint name="base_footprint_joint" type="fixed">
+        <parent link="base_footprint" />
+        <child link="base_link" />
+        <origin xyz="0 0 0.075" rpy="0 0 0" />
+    </joint>
+    <link name="base_link" />
+
+    <!-- CHASSIS LINK (Origin xyz="-0.35 0 0.02" dari base_link = (-0.35, 0, 0.095) di base_footprint) -->
+    <!-- PENTING FOXGLOVE: <visual> diletakkan langsung pada chassis (xyz="0.35 0 -0.095") agar Foxglove (displayMode=auto) TIDAK merender kotak <collision> putih! -->
+    <joint name="chassis_joint" type="fixed">
+        <parent link="base_link" />
+        <child link="chassis" />
+        <origin xyz="${-wheel_offset_x} 0 ${-wheel_offset_z}" />
+    </joint>
+
+    <link name="chassis">
+        <visual>
+            <origin xyz="0.35 0 -0.095" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://rama_navigation/meshes/ramav3_wsl_body.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.35 0 0.6525" rpy="0 0 0" />
+            <geometry>
+                <box size="0.570 0.500 1.495" />
+            </geometry>
+        </collision>
+        <xacro:inertial_box mass="${chassis_mass}" x="${chassis_length}" y="${chassis_width}" z="${chassis_height}">
+            <origin xyz="${chassis_length/2} 0 ${chassis_height/2}" rpy="0 0 0" />
+        </xacro:inertial_box>
+    </link>
+
+    <!-- LEFT WHEEL LINK (Identik 100% dengan URDF cadangan & mapping_odom_bridge.py) -->
+    <joint name="left_wheel_joint" type="continuous">
+        <parent link="base_link" />
+        <child link="left_wheel" />
+        <origin xyz="0 ${wheel_offset_y} 0" rpy="-${pi/2} 0 0" />
+        <axis xyz="0 0 1" />
+    </joint>
+
+    <link name="left_wheel">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://rama_navigation/meshes/ramav3_wsl_wheel_l.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder radius="${wheel_radius}" length="${wheel_thickness}" />
+            </geometry>
+        </collision>
+        <xacro:inertial_cylinder mass="${wheel_mass}" length="${wheel_thickness}" radius="${wheel_radius}">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </xacro:inertial_cylinder>
+    </link>
+
+    <!-- RIGHT WHEEL LINK (Identik 100% dengan URDF cadangan & mapping_odom_bridge.py) -->
+    <joint name="right_wheel_joint" type="continuous">
+        <parent link="base_link" />
+        <child link="right_wheel" />
+        <origin xyz="0 ${-wheel_offset_y} 0" rpy="${pi/2} 0 0" />
+        <axis xyz="0 0 -1" />
+    </joint>
+
+    <link name="right_wheel">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <mesh filename="package://rama_navigation/meshes/ramav3_wsl_wheel_r.dae" />
+            </geometry>
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder radius="${wheel_radius}" length="${wheel_thickness}" />
+            </geometry>
+        </collision>
+        <xacro:inertial_cylinder mass="${wheel_mass}" length="${wheel_thickness}" radius="${wheel_radius}">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </xacro:inertial_cylinder>
+    </link>
+
+    <!-- CASTER LINKS (TF identik; <collision> hanya aktif saat sim_mode:=true agar Foxglove tidak menggambar bola putih) -->
+    <joint name="caster1_wheel_joint" type="fixed">
+        <parent link="chassis" />
+        <child link="caster1_wheel" />
+        <origin xyz="0.05 0.2 ${caster_wheel_offset_z}" />
+    </joint>
+    <link name="caster1_wheel">
+        <xacro:if value="$(arg sim_mode)">
+            <collision><geometry><sphere radius="${caster_wheel_radius}" /></geometry></collision>
+        </xacro:if>
+        <xacro:inertial_sphere mass="${caster_wheel_mass}" radius="${caster_wheel_radius}">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </xacro:inertial_sphere>
+    </link>
+
+    <joint name="caster2_wheel_joint" type="fixed">
+        <parent link="chassis" />
+        <child link="caster2_wheel" />
+        <origin xyz="0.05 -0.2 ${caster_wheel_offset_z}" />
+    </joint>
+    <link name="caster2_wheel">
+        <xacro:if value="$(arg sim_mode)">
+            <collision><geometry><sphere radius="${caster_wheel_radius}" /></geometry></collision>
+        </xacro:if>
+        <xacro:inertial_sphere mass="${caster_wheel_mass}" radius="${caster_wheel_radius}">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </xacro:inertial_sphere>
+    </link>
+
+    <joint name="caster3_wheel_joint" type="fixed">
+        <parent link="chassis" />
+        <child link="caster3_wheel" />
+        <origin xyz="0.50 -0.2 ${caster_wheel_offset_z}" />
+    </joint>
+    <link name="caster3_wheel">
+        <xacro:if value="$(arg sim_mode)">
+            <collision><geometry><sphere radius="${caster_wheel_radius}" /></geometry></collision>
+        </xacro:if>
+        <xacro:inertial_sphere mass="${caster_wheel_mass}" radius="${caster_wheel_radius}">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </xacro:inertial_sphere>
+    </link>
+
+    <joint name="caster4_wheel_joint" type="fixed">
+        <parent link="chassis" />
+        <child link="caster4_wheel" />
+        <origin xyz="0.50 0.2 ${caster_wheel_offset_z}" />
+    </joint>
+    <link name="caster4_wheel">
+        <xacro:if value="$(arg sim_mode)">
+            <collision><geometry><sphere radius="${caster_wheel_radius}" /></geometry></collision>
+        </xacro:if>
+        <xacro:inertial_sphere mass="${caster_wheel_mass}" radius="${caster_wheel_radius}">
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </xacro:inertial_sphere>
+    </link>
+
+</robot>

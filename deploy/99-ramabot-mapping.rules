@@ -1,0 +1,8 @@
+# M5Stack Core Grey -> /dev/m5stack
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{serial}=="0106EA26", MODE:="0666", GROUP:="dialout", SYMLINK+="m5stack"
+
+# RPLidar A2M8 -> /dev/rplidar
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{serial}=="62961dd29f363e4c837e4d3f050d7ac8", MODE:="0666", GROUP:="dialout", SYMLINK+="rplidar"
+
+# Unitree 4D LiDAR-L1 PM -> /dev/unilidar
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ATTRS{serial}=="1032e638b720ed11b5605e86e054580b", MODE:="0666", GROUP:="dialout", SYMLINK+="unilidar"
