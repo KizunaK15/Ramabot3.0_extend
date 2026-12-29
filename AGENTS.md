@@ -37,3 +37,7 @@ Membangun `rama_navigation` lama (lebih dari 5 menit) karena PCL. Jangan membang
 - Laporkan uji yang gagal atau dilewati apa adanya.
 - Repositori ini publik: jangan memasukkan kata sandi, sertifikat, wajah orang, atau data pasien.
 - Setelah pekerjaan penting, perbarui bagian "Status" dan "Riwayat keputusan" di context master.
+
+## Aturan commit
+
+Jangan menambahkan baris `Co-Authored-By` atau atribusi alat AI pada pesan commit. Kontributor repo ini hanya pemiliknya.
