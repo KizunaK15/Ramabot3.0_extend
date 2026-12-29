@@ -13,7 +13,7 @@ Diperiksa pada robot tanggal 29 Desember 2026. **Ada** = tersedia dan pernah ber
 | Mengikuti orang | Sebagian | Pernah berjalan 23 Des; setelah perbaikan 29 Des belum ada bukti mengikuti terus-menerus |
 | Odometri dan motor | Ada | 50 Hz; kode firmware menghentikan roda 450 ms setelah perintah putus |
 | Peta dan titik ruangan | Sebagian | Peta 2D dan 4D tidak sejajar (lihat bawah) |
-| Dashboard | Sebagian | Tombol Stop diperbaiki dan lulus simulasi; **belum diuji di robot** |
+| Dashboard | Sebagian | Tombol Stop diperbaiki dan lulus simulasi; di robot baru terbukti mematikan izin gerak, **belum saat robot bergerak** |
 | Pencatat percobaan | Sebagian | Galat posisi belum dibandingkan dengan meteran |
 | Pengatur misi | **Belum ada** | Perlu dibuat |
 | Pengatur prioritas perintah roda | **Belum ada** | `twist_mux` 4.3.0 sudah terpasang |
@@ -52,7 +52,7 @@ Bila ICP gagal, program posisi 4D tetap mengirim posisi terakhir tanpa peringata
 | Tidak ditemukan bumper atau sensor tepi di kode firmware | Kontak dan tangga tidak terdeteksi | Pasang sebelum uji di antara orang umum |
 | Tidak ditemukan pembacaan baterai di kode firmware | Robot mati di tengah koridor | Tambah pengukuran tegangan |
 | Foxglove (port 8765) terbuka ke jaringan | Orang lain di jaringan berpotensi mengirim perintah | Matikan atau batasi di Mode 4 |
-| Kata sandi Wi-Fi ada di kode firmware yang sudah publik di repo lama | Jaringan robot bisa dimasuki | Ganti kata sandi |
+| Kata sandi Wi-Fi ditulis di kode firmware | Mudah bocor saat kode dibagikan | Pindahkan ke berkas rahasia yang tidak ikut Git |
 | Kamera melihat pasien | Privasi (UU 27/2022 tentang Pelindungan Data Pribadi) | Tidak menyimpan gambar; beri tanda pada robot |
 
 Acuan yang perlu dipelajari: ISO 13482 (robot layanan), ISO 14971 (manajemen risiko), IEC 60601-1 (bila masuk kategori peralatan medis). Repositori ini **tidak** mengklaim memenuhi standar tersebut.

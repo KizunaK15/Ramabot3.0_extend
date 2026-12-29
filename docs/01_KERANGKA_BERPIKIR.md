@@ -52,7 +52,7 @@ flowchart LR
 
 | No | Keputusan | Saran |
 |---|---|---|
-| K1 | Kapan mulai menulis kode Mode 4 | Setelah sidang 4 Januari 2027 |
+| K1 | Kapan mulai menulis kode Mode 4 | **Diputuskan:** sekarang, di branch `mode4-dev` dan paket terpisah. Mode sidang tidak disentuh |
 | K2 | Tugas pertama | Antar + Ikuti + Pulang |
 | K3 | Penentu posisi utama | LiDAR 4D (alasan di dokumen 3) |
 | K4 | Cara meringankan CPU | Optimasi program dulu, baru GPU |

@@ -1,10 +1,10 @@
 # 5. Tahapan dan rencana uji
 
-Tahap berikutnya hanya dimulai bila syarat tahap sebelumnya lulus.
+**Uji di robot** untuk suatu tahap hanya dimulai bila syarat tahap sebelumnya lulus. Menulis kode dan uji tiruan boleh lebih dulu.
 
 | Tahap | Pekerjaan | Syarat lulus |
 |---|---|---|
-| 0. Bekukan | Mode 1–3 tidak diubah sampai sidang 4 Januari 2027 selesai | Demo tiga mode berjalan |
+| 0. Lindungi sidang | Mode 1–3 tidak diubah sampai 4 Januari 2027. Kode Mode 4 ditulis di `mode4-dev` dan diuji dengan node tiruan | Demo tiga mode tetap berjalan |
 | 1. Bereskan dasar | Uji Stop di robot, sambungkan `/scan`, ukur ulang CPU, sejajarkan peta | Stop terbukti di tiap mode; filter 2D menerima data; sisa peta ≤ 0,10 m |
 | 2. Jalur roda aman | `twist_mux`, `collision_monitor`, pengawas sensor; **roda diangkat** | Semua uji gangguan (E3) lulus |
 | 3. Mengantar | Nav2 lewat jalur baru, sensor 4D + 2D | S1–S5 tidak lebih buruk dari data 19 Des |

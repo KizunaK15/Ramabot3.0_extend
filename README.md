@@ -8,6 +8,7 @@ Repositori ini menyatukan seluruh penelitian RAMABOT V3 dan memuat kerangka untu
 
 | Dokumen | Isi |
 |---|---|
+| [0. Context master](docs/00_CONTEXT_MASTER.md) | Ringkasan serah terima, status, dan langkah berikutnya (untuk Codex: mulai dari [AGENTS.md](AGENTS.md)) |
 | [1. Kerangka berpikir](docs/01_KERANGKA_BERPIKIR.md) | Masalah, pertanyaan penelitian, batas lingkup, keputusan yang perlu dipilih |
 | [2. Audit kelengkapan](docs/02_AUDIT_KELENGKAPAN.md) | Yang sudah ada, yang kurang, dan penghalang |
 | [3. Analisis metode](docs/03_ANALISIS_METODE.md) | Pilihan metode, bukti data, alasan memilih |
